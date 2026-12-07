@@ -45,7 +45,7 @@ if [[ ! $* =~ trust2treks ]]; then
       if [[ ${INST} =~ ^[Yy]$ ]]; then
          # Old location: http://bioinfo.montp.cnrs.fr/t-reks/T-Reks.jar
          # Might have to use --no-check-certificate or install the proper CA for the current CNRS
-         wget -O "$DIR/T-Reks.jar" https://dali.crbm.cnrs.fr/tools/treks/T-Reks.jar || exit
+         wget --no-check-certificate -O "$DIR/T-Reks.jar" https://dali.crbm.cnrs.fr/tools/treks/T-Reks.jar || exit
       fi
    fi
 else
@@ -54,7 +54,7 @@ else
       read -p "TRUST does not seem to be installed here. Accept TRUST license and download it? [y/n]" -n 1 INST
       echo
       if [[ ${INST} =~ ^[Yy]$ ]]; then
-         wget -O "$DIR/trust.tgz" http://www.ibi.vu.nl/programs/trustwww/trust.tgz || exit
+         wget -O "$DIR/trust.tgz" http://www.ibi.vu.qnl/programs/trustwww/trust.tgz || exit
          tar xzf "$DIR/trust.tgz" -C "$DIR" || exit
       fi
    fi
